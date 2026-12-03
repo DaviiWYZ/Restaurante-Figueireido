@@ -1,15 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | Restaurante Figueireido</title>
+
     <link rel="stylesheet" href="../CSS/Styles.css">
     <script src="../JS/function.js" defer></script>
 </head>
 <body>
+
     <header class="topo">
-        <a class="logo" href="../index.html">Restaurante <span>Figueireido</span></a>
+        <a class="logo" href="../index.html">
+            Restaurante <span>Figueireido</span>
+        </a>
+
         <nav class="menu" aria-label="Navegação principal">
             <a href="../index.html">Início</a>
             <a href="cardapio.html">Cardápio</a>
@@ -21,26 +28,64 @@
     </header>
 
     <main class="pagina container">
+
         <h1 class="titulo-pagina">Acesse sua conta</h1>
-        <p class="subtitulo-pagina">Entre com seus dados para testar o formulário demonstrativo.</p>
+
+        <p class="subtitulo-pagina">
+            Entre com seus dados para testar o formulário demonstrativo.
+        </p>
 
         <form class="formulario" id="formLogin">
+
             <label for="emailLogin">E-mail</label>
-            <input id="emailLogin" name="email" type="email" autocomplete="email" placeholder="nome@exemplo.com" required>
+            <input
+                id="emailLogin"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="nome@exemplo.com"
+                required
+            >
 
             <label for="senhaLogin">Senha</label>
-            <input id="senhaLogin" name="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+            <input
+                id="senhaLogin"
+                name="senha"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Digite sua senha"
+                required
+            >
 
             <button type="submit">Entrar</button>
-            <p id="mensagemLogin" class="mensagem" aria-live="polite"></p>
-            <p>Ainda não tem conta? <a href="Cadastro.html">Cadastre-se</a>.</p>
-            <p class="subtitulo-pagina">Esta página ainda não possui autenticação real nem conexão com banco de dados.</p>
+
+            <p
+                id="mensagemLogin"
+                class="mensagem"
+                aria-live="polite"
+            ></p>
+
+            <p>
+                Ainda não tem conta?
+                <a href="Cadastro.html">Cadastre-se</a>.
+            </p>
+
+            <p class="subtitulo-pagina">
+                Esta página ainda não possui autenticação real
+                nem conexão com banco de dados.
+            </p>
+
         </form>
+
     </main>
 
     <footer class="rodape">
         <p>© 2026 Restaurante Figueireido. Todos os direitos reservados.</p>
-        <p><a href="contato.html">Entre em contato</a></p>
+
+        <p>
+            <a href="contato.html">Entre em contato</a>
+        </p>
     </footer>
+
 </body>
 </html>
