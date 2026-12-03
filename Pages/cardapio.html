@@ -1,15 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cardápio | Restaurante Figueireido</title>
+
     <link rel="stylesheet" href="../CSS/Styles.css">
     <script src="../JS/function.js" defer></script>
 </head>
+
 <body>
+
+    <!-- CABEÇALHO -->
     <header class="topo">
-        <a class="logo" href="../index.html">Restaurante <span>Figueireido</span></a>
+
+        <a class="logo" href="../index.html">
+            Restaurante <span>Figueireido</span>
+        </a>
+
         <nav class="menu" aria-label="Navegação principal">
             <a href="../index.html">Início</a>
             <a class="ativo" href="cardapio.html">Cardápio</a>
@@ -18,84 +29,236 @@
             <a href="login.html">Login</a>
             <a href="Cadastro.html">Cadastro</a>
         </nav>
+
     </header>
 
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="pagina container">
-        <h1 class="titulo-pagina">Nosso cardápio</h1>
-        <p class="subtitulo-pagina">Confira nossas opções e adicione seus pratos favoritos ao carrinho.</p>
 
+        <h1 class="titulo-pagina">Nosso cardápio</h1>
+
+        <p class="subtitulo-pagina">
+            Confira nossas opções e adicione seus pratos favoritos ao carrinho.
+        </p>
+
+        <!-- PRATOS PRINCIPAIS -->
         <section class="secao-cardapio">
+
             <h2>Pratos principais</h2>
+
             <div class="grid-cardapio">
+
                 <article>
                     <h3>Paillard de filet</h3>
-                    <img src="../Imagens/imagen1.jpg" alt="Prato de Paillard de filet">
-                    <p>Filé bovino preparado em corte fino, acompanhado de uma apresentação especial.</p>
+
+                    <img
+                        src="../Imagens/imagen1.jpg"
+                        alt="Prato de Paillard de filet"
+                    >
+
+                    <p>
+                        Filé bovino preparado em corte fino,
+                        acompanhado de uma apresentação especial.
+                    </p>
+
                     <span class="preco">R$ 68,00</span>
-                    <button type="button" data-adicionar="Paillard de filet">Adicionar ao carrinho</button>
+
+                    <button
+                        type="button"
+                        data-adicionar="Paillard de filet"
+                    >
+                        Adicionar ao carrinho
+                    </button>
                 </article>
+
                 <article>
                     <h3>Risoto de camarão</h3>
-                    <img src="../Imagens/imagen2.jpg" alt="Risoto de camarão">
-                    <p>Arroz cremoso preparado lentamente com camarões e caldo aromático.</p>
+
+                    <img
+                        src="../Imagens/imagen2.jpg"
+                        alt="Risoto de camarão"
+                    >
+
+                    <p>
+                        Arroz cremoso preparado lentamente com
+                        camarões e caldo aromático.
+                    </p>
+
                     <span class="preco">R$ 48,00</span>
-                    <button type="button" data-adicionar="Risoto de camarão">Adicionar ao carrinho</button>
+
+                    <button
+                        type="button"
+                        data-adicionar="Risoto de camarão"
+                    >
+                        Adicionar ao carrinho
+                    </button>
                 </article>
+
                 <article>
                     <h3>Steak tartare</h3>
-                    <img src="../Imagens/imagen3.jpg" alt="Apresentação de steak tartare">
-                    <p>Uma receita clássica de inspiração francesa, com temperos selecionados.</p>
+
+                    <img
+                        src="../Imagens/imagen3.jpg"
+                        alt="Apresentação de steak tartare"
+                    >
+
+                    <p>
+                        Uma receita clássica de inspiração francesa,
+                        com temperos selecionados.
+                    </p>
+
                     <span class="preco">R$ 82,00</span>
-                    <button type="button" data-adicionar="Steak tartare">Adicionar ao carrinho</button>
+
+                    <button
+                        type="button"
+                        data-adicionar="Steak tartare"
+                    >
+                        Adicionar ao carrinho
+                    </button>
                 </article>
+
             </div>
+
         </section>
 
+        <!-- SOBREMESAS -->
         <section class="secao-cardapio">
+
             <h2>Sobremesas</h2>
+
             <div class="grid-cardapio">
+
                 <article>
                     <h3>Cheesecake</h3>
-                    <img src="../Imagens/imagen4.jpg" alt="Cheesecake com frutas">
-                    <p>Sobremesa cremosa à base de queijo, com base crocante de biscoito.</p>
+
+                    <img
+                        src="../Imagens/imagen4.jpg"
+                        alt="Cheesecake com frutas"
+                    >
+
+                    <p>
+                        Sobremesa cremosa à base de queijo,
+                        com base crocante de biscoito.
+                    </p>
+
                     <span class="preco">R$ 62,00</span>
-                    <button type="button" data-adicionar="Cheesecake">Adicionar ao carrinho</button>
+
+                    <button
+                        type="button"
+                        data-adicionar="Cheesecake"
+                    >
+                        Adicionar ao carrinho
+                    </button>
                 </article>
+
                 <article>
                     <h3>Petit Gâteau</h3>
-                    <img src="../Imagens/imagen5.jpg" alt="Petit gâteau de chocolate">
-                    <p>Bolinho de chocolate com interior cremoso, servido individualmente.</p>
+
+                    <img
+                        src="../Imagens/imagen5.jpg"
+                        alt="Petit gâteau de chocolate"
+                    >
+
+                    <p>
+                        Bolinho de chocolate com interior cremoso,
+                        servido individualmente.
+                    </p>
+
                     <span class="preco">R$ 47,00</span>
-                    <button type="button" data-adicionar="Petit Gâteau">Adicionar ao carrinho</button>
+
+                    <button
+                        type="button"
+                        data-adicionar="Petit Gâteau"
+                    >
+                        Adicionar ao carrinho
+                    </button>
                 </article>
+
                 <article>
                     <h3>Crème brûlée</h3>
-                    <img src="../Imagens/imagen6.jpg" alt="Crème brûlée com cobertura caramelizada">
-                    <p>Creme delicado de baunilha finalizado com uma fina camada caramelizada.</p>
+
+                    <img
+                        src="../Imagens/imagen6.jpg"
+                        alt="Crème brûlée com cobertura caramelizada"
+                    >
+
+                    <p>
+                        Creme delicado de baunilha finalizado
+                        com uma fina camada caramelizada.
+                    </p>
+
                     <span class="preco">R$ 39,00</span>
-                    <button type="button" data-adicionar="Crème brûlée">Adicionar ao carrinho</button>
+
+                    <button
+                        type="button"
+                        data-adicionar="Crème brûlée"
+                    >
+                        Adicionar ao carrinho
+                    </button>
                 </article>
+
             </div>
+
         </section>
 
+        <!-- CARRINHO -->
         <section class="carrinho" aria-labelledby="titulo-carrinho">
+
             <div class="carrinho-topo">
-                <h2 id="titulo-carrinho">Seu carrinho (<span id="contadorCarrinho">0</span> itens)</h2>
-                <button type="button" id="limparCarrinho" class="botao-remover">Limpar carrinho</button>
+
+                <h2 id="titulo-carrinho">
+                    Seu carrinho (
+                    <span id="contadorCarrinho">0</span>
+                    itens)
+                </h2>
+
+                <button
+                    type="button"
+                    id="limparCarrinho"
+                    class="botao-remover"
+                >
+                    Limpar carrinho
+                </button>
+
             </div>
+
             <div id="itensCarrinho" aria-live="polite"></div>
+
             <div class="total-carrinho">
+
                 <span>Total do pedido</span>
+
                 <span id="totalCarrinho">R$ 0,00</span>
+
             </div>
-            <p id="mensagemCarrinho" class="mensagem" aria-live="polite"></p>
-            <p class="subtitulo-pagina">Carrinho demonstrativo: o pedido ainda não é enviado ao restaurante.</p>
+
+            <p
+                id="mensagemCarrinho"
+                class="mensagem"
+                aria-live="polite"
+            ></p>
+
+            <p class="subtitulo-pagina">
+                Carrinho demonstrativo: o pedido ainda não é enviado ao restaurante.
+            </p>
+
         </section>
+
     </main>
 
+    <!-- RODAPÉ -->
     <footer class="rodape">
-        <p>© 2026 Restaurante Figueireido. Todos os direitos reservados.</p>
-        <p><a href="contato.html">Entre em contato</a></p>
+
+        <p>
+            © 2026 Restaurante Figueireido.
+            Todos os direitos reservados.
+        </p>
+
+        <p>
+            <a href="contato.html">Entre em contato</a>
+        </p>
+
     </footer>
+
 </body>
 </html>

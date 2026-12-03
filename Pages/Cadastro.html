@@ -1,15 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cadastro | Restaurante Figueireido</title>
+
     <link rel="stylesheet" href="../CSS/Styles.css">
     <script src="../JS/function.js" defer></script>
 </head>
 <body>
+
     <header class="topo">
-        <a class="logo" href="../index.html">Restaurante <span>Figueireido</span></a>
+        <a class="logo" href="../index.html">
+            Restaurante <span>Figueireido</span>
+        </a>
+
         <nav class="menu" aria-label="Navegação principal">
             <a href="../index.html">Início</a>
             <a href="cardapio.html">Cardápio</a>
@@ -21,32 +28,86 @@
     </header>
 
     <main class="pagina container">
+
         <h1 class="titulo-pagina">Crie sua conta</h1>
-        <p class="subtitulo-pagina">Preencha os campos para testar o formulário de cadastro.</p>
+
+        <p class="subtitulo-pagina">
+            Preencha os campos para testar o formulário de cadastro.
+        </p>
 
         <form class="formulario" id="formCadastro">
+
             <label for="nomeCadastro">Nome completo</label>
-            <input id="nomeCadastro" name="nome" type="text" autocomplete="name" placeholder="Digite seu nome" required>
+            <input
+                id="nomeCadastro"
+                name="nome"
+                type="text"
+                autocomplete="name"
+                placeholder="Digite seu nome"
+                required
+            >
 
             <label for="emailCadastro">E-mail</label>
-            <input id="emailCadastro" name="email" type="email" autocomplete="email" placeholder="nome@exemplo.com" required>
+            <input
+                id="emailCadastro"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="nome@exemplo.com"
+                required
+            >
 
             <label for="senhaCadastro">Senha</label>
-            <input id="senhaCadastro" name="senha" type="password" minlength="8" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required>
+            <input
+                id="senhaCadastro"
+                name="senha"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Mínimo de 8 caracteres"
+                required
+            >
 
             <label for="confirmarSenha">Confirmar senha</label>
-            <input id="confirmarSenha" name="confirmarSenha" type="password" minlength="8" autocomplete="new-password" placeholder="Digite a senha novamente" required>
+            <input
+                id="confirmarSenha"
+                name="confirmarSenha"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Digite a senha novamente"
+                required
+            >
 
             <button type="submit">Cadastrar</button>
-            <p id="mensagemCadastro" class="mensagem" aria-live="polite"></p>
-            <p>Já possui uma conta? <a href="login.html">Faça login</a>.</p>
-            <p class="subtitulo-pagina">Formulário demonstrativo. Não informe uma senha que você usa em outros serviços.</p>
+
+            <p
+                id="mensagemCadastro"
+                class="mensagem"
+                aria-live="polite"
+            ></p>
+
+            <p>
+                Já possui uma conta?
+                <a href="login.html">Faça login</a>.
+            </p>
+
+            <p class="subtitulo-pagina">
+                Formulário demonstrativo. Não informe uma senha
+                que você usa em outros serviços.
+            </p>
+
         </form>
+
     </main>
 
     <footer class="rodape">
         <p>© 2026 Restaurante Figueireido. Todos os direitos reservados.</p>
-        <p><a href="contato.html">Entre em contato</a></p>
+
+        <p>
+            <a href="contato.html">Entre em contato</a>
+        </p>
     </footer>
+
 </body>
 </html>
