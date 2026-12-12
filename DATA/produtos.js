@@ -1,5 +1,5 @@
 
-const produtos = [
+export const produtos = [
     {
         id: 1,
         nome: "Paillard de filet",

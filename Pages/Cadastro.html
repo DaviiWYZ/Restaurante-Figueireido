@@ -8,9 +8,11 @@
     <title>Cadastro | Restaurante Figueireido</title>
 
     <link rel="stylesheet" href="../CSS/Styles.css">
-    <script src="../JS/function.js" defer></script>
+    <script type="module" src="../JS/formularios.js"></script>
 </head>
+
 <body>
+<<<<<<< HEAD
 
     <header class="topo">
         <a class="logo" href="../index.html">
@@ -108,6 +110,64 @@
             <a href="contato.html">Entre em contato</a>
         </p>
     </footer>
+=======
+
+<header class="topo">
+    <a href="../index.html" class="logo">
+        Restaurante <span>Figueireido</span>
+    </a>
+
+    <nav class="menu">
+        <a href="../index.html">Início</a>
+        <a href="cardapio.html">Cardápio</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="login.html">Login</a>
+        <a href="Cadastro.html" class="ativo">Cadastro</a>
+    </nav>
+</header>
+
+<main class="pagina">
+    <div class="container">
+
+        <h1 class="titulo-pagina">Criar uma conta</h1>
+
+        <p class="subtitulo-pagina">
+            Cadastre-se para aproveitar nossa experiência gastronômica.
+        </p>
+
+        <form id="formCadastro" class="formulario">
+
+            <label for="nomeCadastro">Nome completo</label>
+            <input type="text" id="nomeCadastro" required>
+
+            <label for="emailCadastro">E-mail</label>
+            <input type="email" id="emailCadastro" required>
+
+            <label for="senhaCadastro">Senha</label>
+            <input type="password" id="senhaCadastro" minlength="6" required>
+
+            <label for="confirmarSenha">Confirmar senha</label>
+            <input type="password" id="confirmarSenha" minlength="6" required>
+
+            <button type="submit">Cadastrar</button>
+
+            <p id="mensagemCadastro" class="mensagem"></p>
+
+            <p>
+                Já possui uma conta?
+                <a href="login.html">Entre aqui</a>
+            </p>
+
+        </form>
+
+    </div>
+</main>
+
+<footer class="rodape">
+    <p>© 2026 Restaurante Figueireido. Todos os direitos reservados.</p>
+</footer>
+>>>>>>> 0f41876 (Atualização JS)
 
 </body>
 </html>

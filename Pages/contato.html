@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,25 +9,39 @@
     <title>Contato | Restaurante Figueireido</title>
 
     <link rel="stylesheet" href="../CSS/Styles.css">
-    <script src="../JS/function.js" defer></script>
+    <script type="module" src="../JS/formularios.js"></script>
 </head>
+
 <body>
 
+<<<<<<< HEAD
     <header class="topo">
         <a class="logo" href="../index.html">
             Restaurante <span>Figueireido</span>
         </a>
 
         <nav class="menu" aria-label="Navegação principal">
+=======
+    <!-- CABEÇALHO -->
+    <header class="topo">
+
+        <a href="../index.html" class="logo">
+            Restaurante <span>Figueireido</span>
+        </a>
+
+        <nav class="menu">
+>>>>>>> 0f41876 (Atualização JS)
             <a href="../index.html">Início</a>
             <a href="cardapio.html">Cardápio</a>
             <a href="sobre.html">Sobre</a>
-            <a class="ativo" href="contato.html">Contato</a>
+            <a href="contato.html" class="ativo">Contato</a>
             <a href="login.html">Login</a>
             <a href="Cadastro.html">Cadastro</a>
         </nav>
+
     </header>
 
+<<<<<<< HEAD
     <main class="pagina container">
 
         <h1 class="titulo-pagina">Fale conosco</h1>
@@ -81,13 +96,69 @@
 
         </form>
 
+=======
+    <!-- CONTEÚDO -->
+    <main class="pagina">
+
+        <div class="container">
+
+            <h1 class="titulo-pagina">Entre em contato</h1>
+
+            <p class="subtitulo-pagina">
+                Tem alguma dúvida ou sugestão?
+                Envie uma mensagem para nós!
+            </p>
+
+            <form id="formContato" class="formulario">
+
+                <label for="nomeContato">Nome completo</label>
+                <input
+                    type="text"
+                    id="nomeContato"
+                    placeholder="Digite seu nome"
+                    required
+                >
+
+                <label for="emailContato">E-mail</label>
+                <input
+                    type="email"
+                    id="emailContato"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+
+                <label for="mensagem">Mensagem</label>
+                <textarea
+                    id="mensagem"
+                    placeholder="Escreva sua mensagem..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Enviar mensagem
+                </button>
+
+                <p id="mensagemContato" class="mensagem"></p>
+
+            </form>
+
+        </div>
+
+>>>>>>> 0f41876 (Atualização JS)
     </main>
 
+    <!-- RODAPÉ -->
     <footer class="rodape">
+<<<<<<< HEAD
         <p>© 2026 Restaurante Figueireido. Todos os direitos reservados.</p>
 
         <p>
             <a href="contato.html">Entre em contato</a>
+=======
+        <p>
+            © 2026 Restaurante Figueireido.
+            Todos os direitos reservados.
+>>>>>>> 0f41876 (Atualização JS)
         </p>
     </footer>
 
