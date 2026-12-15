@@ -80,5 +80,4 @@ function atualizarCarrinho() {
 
     total.textContent = `R$ ${calcularTotal().toFixed(2)}`;
 }
-
-document.addEventListener("DOMContentLoaded", atualizarCarrinho);
+document.addEventListener("DOMContentLoaded", atualizarCarrinho); 

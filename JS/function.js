@@ -1,4 +1,3 @@
-
 const produtos = [
     { nome: "Paillard de filet", preco: 68 },
     { nome: "Risoto de camarão", preco: 48 },
