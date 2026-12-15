@@ -1,167 +1,78 @@
 
-// ==========================================
-// RESTAURANTE FIGUEIREIDO
-// Cardápio e carrinho
-// ==========================================
-
 const produtos = [
-    { nome: "Paillard de filet", preco: 68.00 },
-    { nome: "Risoto de camarão", preco: 48.00 },
-    { nome: "Steak tartare", preco: 82.00 },
-    { nome: "Cheesecake", preco: 62.00 },
-    { nome: "Petit Gâteau", preco: 47.00 },
-    { nome: "Crème brûlée", preco: 39.00 }
+    { nome: "Paillard de filet", preco: 68 },
+    { nome: "Risoto de camarão", preco: 48 },
+    { nome: "Steak tartare", preco: 82 },
+    { nome: "Cheesecake", preco: 62 },
+    { nome: "Petit Gâteau", preco: 47 },
+    { nome: "Crème brûlée", preco: 39 }
 ];
 
-// ==========================================
-// CONFIGURAÇÕES DO CARRINHO
-// ==========================================
+const CHAVE = "figueireido-carrinho";
 
-const CHAVE_CARRINHO = "figueireido-carrinho";
+let carrinho = [];
 
-function carregarCarrinho() {
-    try {
-        const dados = JSON.parse(
-            localStorage.getItem(CHAVE_CARRINHO)
-        );
-
-        if (!Array.isArray(dados)) return [];
-
-        return dados.filter(item =>
-            item &&
-            typeof item.nome === "string" &&
-            Number.isFinite(item.preco) &&
-            Number.isInteger(item.quantidade) &&
-            item.quantidade > 0
-        );
-
-    } catch {
-        return [];
-    }
+try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE));
+    if (Array.isArray(salvo)) carrinho = salvo;
+} catch {
+    carrinho = [];
 }
 
-let carrinho = carregarCarrinho();
-
-function salvarCarrinho() {
-    localStorage.setItem(
-        CHAVE_CARRINHO,
-        JSON.stringify(carrinho)
-    );
+function salvar() {
+    localStorage.setItem(CHAVE, JSON.stringify(carrinho));
 }
 
-function formatarMoeda(valor) {
+function moeda(valor) {
     return valor.toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL"
     });
 }
 
-// ==========================================
-// MENSAGENS
-// ==========================================
-
-function mostrarMensagem(elemento, texto, erro = false) {
-    if (!elemento) return;
-
-    elemento.textContent = texto;
-    elemento.classList.toggle("erro", erro);
+function mensagem(texto) {
+    const elemento = document.querySelector("#mensagemCarrinho");
+    if (elemento) elemento.textContent = texto;
 }
 
-// ==========================================
-// ADICIONAR AO CARRINHO
-// ==========================================
+function adicionarCarrinho(nome) {
+    const produto = produtos.find(item => item.nome === nome);
 
-function adicionarCarrinho(nomeProduto) {
-    const produto = produtos.find(
-        item => item.nome === nomeProduto
-    );
+    if (!produto) return;
 
-    if (!produto) {
-        mostrarMensagem(
-            document.querySelector("#mensagemCarrinho"),
-            "Produto não encontrado.",
-            true
-        );
-        return;
-    }
+    const existente = carrinho.find(item => item.nome === nome);
 
-    const itemExistente = carrinho.find(
-        item => item.nome === nomeProduto
-    );
-
-    if (itemExistente) {
-        itemExistente.quantidade++;
+    if (existente) {
+        existente.quantidade++;
     } else {
-        carrinho.push({
-            ...produto,
-            quantidade: 1
-        });
+        carrinho.push({ ...produto, quantidade: 1 });
     }
 
-    salvarCarrinho();
+    salvar();
     renderizarCarrinho();
-
-    mostrarMensagem(
-        document.querySelector("#mensagemCarrinho"),
-        `${nomeProduto} adicionado ao carrinho.`
-    );
+    mensagem(`${nome} adicionado ao carrinho.`);
 }
 
-// ==========================================
-// ALTERAR QUANTIDADE
-// ==========================================
-
-function alterarQuantidade(nomeProduto, variacao) {
-    const item = carrinho.find(
-        produto => produto.nome === nomeProduto
-    );
+function alterarQuantidade(nome, valor) {
+    const item = carrinho.find(produto => produto.nome === nome);
 
     if (!item) return;
 
-    item.quantidade += variacao;
+    item.quantidade += valor;
 
     if (item.quantidade <= 0) {
-        carrinho = carrinho.filter(
-            produto => produto.nome !== nomeProduto
-        );
+        carrinho = carrinho.filter(produto => produto.nome !== nome);
     }
 
-    salvarCarrinho();
+    salvar();
     renderizarCarrinho();
 }
 
-// ==========================================
-// REMOVER PRODUTO
-// ==========================================
-
-function removerDoCarrinho(nomeProduto) {
-    carrinho = carrinho.filter(
-        item => item.nome !== nomeProduto
-    );
-
-    salvarCarrinho();
+function removerProduto(nome) {
+    carrinho = carrinho.filter(item => item.nome !== nome);
+    salvar();
     renderizarCarrinho();
 }
-
-// ==========================================
-// LIMPAR CARRINHO
-// ==========================================
-
-function limparCarrinho() {
-    carrinho = [];
-
-    salvarCarrinho();
-    renderizarCarrinho();
-
-    mostrarMensagem(
-        document.querySelector("#mensagemCarrinho"),
-        "Carrinho esvaziado."
-    );
-}
-
-// ==========================================
-// RENDERIZAR CARRINHO
-// ==========================================
 
 function renderizarCarrinho() {
     const lista = document.querySelector("#itensCarrinho");
@@ -177,29 +88,21 @@ function renderizarCarrinho() {
 
     if (carrinho.length === 0) {
         const vazio = document.createElement("p");
-
-        vazio.textContent =
-            "Seu carrinho está vazio. Adicione um prato do cardápio.";
-
+        vazio.textContent = "Seu carrinho está vazio.";
         lista.appendChild(vazio);
     }
 
     carrinho.forEach(item => {
-        total += item.preco * item.quantidade;
-        quantidadeTotal += item.quantidade;
-
         const linha = document.createElement("div");
         linha.className = "item-carrinho";
 
         const descricao = document.createElement("div");
-
         const nome = document.createElement("strong");
         nome.textContent = item.nome;
 
         const subtotal = document.createElement("p");
-
         subtotal.textContent =
-            `${formatarMoeda(item.preco)} cada · Subtotal: ${formatarMoeda(item.preco * item.quantidade)}`;
+            `${moeda(item.preco)} x ${item.quantidade} = ${moeda(item.preco * item.quantidade)}`;
 
         descricao.append(nome, subtotal);
 
@@ -208,135 +111,59 @@ function renderizarCarrinho() {
 
         const menos = document.createElement("button");
         menos.type = "button";
-        menos.textContent = "−";
-        menos.setAttribute("aria-label", `Diminuir ${item.nome}`);
+        menos.textContent = "-";
+        menos.addEventListener("click", () =>
+            alterarQuantidade(item.nome, -1)
+        );
 
-        menos.addEventListener("click", () => {
-            alterarQuantidade(item.nome, -1);
-        });
-
-        const quantidade = document.createElement("span");
-        quantidade.textContent = item.quantidade;
+        const qtd = document.createElement("span");
+        qtd.textContent = item.quantidade;
 
         const mais = document.createElement("button");
         mais.type = "button";
         mais.textContent = "+";
-        mais.setAttribute("aria-label", `Aumentar ${item.nome}`);
-
-        mais.addEventListener("click", () => {
-            alterarQuantidade(item.nome, 1);
-        });
+        mais.addEventListener("click", () =>
+            alterarQuantidade(item.nome, 1)
+        );
 
         const remover = document.createElement("button");
         remover.type = "button";
         remover.className = "botao-remover";
         remover.textContent = "Remover";
-
-        remover.addEventListener("click", () => {
-            removerDoCarrinho(item.nome);
-        });
-
-        controles.append(
-            menos,
-            quantidade,
-            mais,
-            remover
+        remover.addEventListener("click", () =>
+            removerProduto(item.nome)
         );
 
+        controles.append(menos, qtd, mais, remover);
         linha.append(descricao, controles);
         lista.appendChild(linha);
+
+        total += item.preco * item.quantidade;
+        quantidadeTotal += item.quantidade;
     });
 
-    totalElemento.textContent = formatarMoeda(total);
+    totalElemento.textContent = moeda(total);
 
-    if (contador) {
-        contador.textContent = quantidadeTotal;
-    }
+    if (contador) contador.textContent = quantidadeTotal;
 }
 
-// ==========================================
-// INICIALIZAÇÃO E FORMULÁRIOS
-// ==========================================
-
 document.addEventListener("DOMContentLoaded", () => {
-
     renderizarCarrinho();
 
-    // ADICIONAR PRODUTOS
     document.querySelectorAll("[data-adicionar]").forEach(botao => {
         botao.addEventListener("click", () => {
             adicionarCarrinho(botao.dataset.adicionar);
         });
     });
 
-    // LIMPAR CARRINHO
-    const botaoLimpar = document.querySelector("#limparCarrinho");
+    const limpar = document.querySelector("#limparCarrinho");
 
-    if (botaoLimpar) {
-        botaoLimpar.addEventListener("click", limparCarrinho);
-    }
-
-    // CADASTRO
-    const formCadastro = document.querySelector("#formCadastro");
-
-    if (formCadastro) {
-        formCadastro.addEventListener("submit", evento => {
-            evento.preventDefault();
-
-            const campoSenha = document.querySelector("#senhaCadastro");
-            const campoConfirmacao = document.querySelector("#confirmarSenha");
-            const mensagem = document.querySelector("#mensagemCadastro");
-
-            if (!campoSenha || !campoConfirmacao) return;
-
-            if (campoSenha.value !== campoConfirmacao.value) {
-                mostrarMensagem(
-                    mensagem,
-                    "As senhas não são iguais. Confira os campos.",
-                    true
-                );
-                return;
-            }
-
-            mostrarMensagem(
-                mensagem,
-                "Demonstração concluída. Nenhuma senha ou dado pessoal foi armazenado."
-            );
-
-            formCadastro.reset();
+    if (limpar) {
+        limpar.addEventListener("click", () => {
+            carrinho = [];
+            salvar();
+            renderizarCarrinho();
+            mensagem("Carrinho esvaziado.");
         });
     }
-
-    // LOGIN
-    const formLogin = document.querySelector("#formLogin");
-
-    if (formLogin) {
-        formLogin.addEventListener("submit", evento => {
-            evento.preventDefault();
-
-            mostrarMensagem(
-                document.querySelector("#mensagemLogin"),
-                "Esta é uma demonstração visual: o site ainda não possui autenticação conectada a um servidor."
-            );
-
-            formLogin.reset();
-        });
-    }
-
-    // CONTATO
-    const formContato = document.querySelector("#formContato");
-
-    if (formContato) {
-        formContato.addEventListener("submit", evento => {
-            evento.preventDefault();
-
-            mostrarMensagem(
-                document.querySelector("#mensagemContato"),
-                "Formulário validado! Esta versão é demonstrativa e ainda não envia mensagens para o restaurante."
-            );
-
-            formContato.reset();
-        });
-    }
-
 });
