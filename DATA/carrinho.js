@@ -78,6 +78,7 @@ function atualizarCarrinho() {
         const menos = document.createElement("button");
         menos.type = "button";
         menos.textContent = "−";
+        menos.setAttribute("aria-label", `Diminuir quantidade de ${item.nome}`);
         menos.dataset.acao = "diminuir";
         menos.dataset.id = item.id;
 
@@ -87,12 +88,14 @@ function atualizarCarrinho() {
         const mais = document.createElement("button");
         mais.type = "button";
         mais.textContent = "+";
+        mais.setAttribute("aria-label", `Aumentar quantidade de ${item.nome}`);
         mais.dataset.acao = "aumentar";
         mais.dataset.id = item.id;
 
         const remover = document.createElement("button");
         remover.type = "button";
         remover.textContent = "Remover";
+        remover.setAttribute("aria-label", `Remover ${item.nome} do carrinho`);
         remover.className = "botao-remover";
         remover.dataset.acao = "remover";
         remover.dataset.id = item.id;

@@ -28,16 +28,14 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 const resposta = await fetch(`${API}/api/mensagens`, {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(dados)
                 });
 
                 const resultado = await resposta.json();
 
                 if (!resposta.ok) {
-                    throw new Error(resultado.erro || "Erro ao enviar mensagem.");
+                    throw new Error(resultado.erro);
                 }
 
                 exibirMensagem(
@@ -48,22 +46,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 formContato.reset();
 
             } catch (erro) {
-                exibirMensagem(
-                    "mensagemContato",
-                    erro.message || "Não foi possível conectar ao servidor.",
-                    true
-                );
+                exibirMensagem("mensagemContato", erro.message, true);
             }
         });
     }
 
-    // CADASTRO DEMONSTRATIVO
+    // CADASTRO
     const formCadastro = document.getElementById("formCadastro");
 
     if (formCadastro) {
-        formCadastro.addEventListener("submit", (evento) => {
+        formCadastro.addEventListener("submit", async (evento) => {
             evento.preventDefault();
 
+            const nome = document.getElementById("nomeCadastro").value.trim();
+            const email = document.getElementById("emailCadastro").value.trim();
             const senha = document.getElementById("senhaCadastro").value;
             const confirmacao = document.getElementById("confirmarSenha").value;
 
@@ -76,26 +72,110 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            exibirMensagem(
-                "mensagemCadastro",
-                "Formulário validado. O cadastro real ainda precisa ser implementado."
-            );
+            try {
+                const resposta = await fetch(`${API}/api/clientes`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ nome, email, senha })
+                });
 
-            formCadastro.reset();
+                const resultado = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(resultado.erro);
+                }
+
+                exibirMensagem(
+                    "mensagemCadastro",
+                    `Cadastro realizado! ID: ${resultado.id}`
+                );
+
+                formCadastro.reset();
+
+            } catch (erro) {
+                exibirMensagem("mensagemCadastro", erro.message, true);
+            }
         });
     }
 
-    // LOGIN DEMONSTRATIVO
+    // LOGIN
     const formLogin = document.getElementById("formLogin");
 
     if (formLogin) {
-        formLogin.addEventListener("submit", (evento) => {
+        formLogin.addEventListener("submit", async (evento) => {
             evento.preventDefault();
 
-            exibirMensagem(
-                "mensagemLogin",
-                "A autenticação ainda não está implementada."
-            );
+            const email = document.getElementById("emailLogin").value.trim();
+            const senha = document.getElementById("senhaLogin").value;
+
+            try {
+                const resposta = await fetch(`${API}/api/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                const resultado = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(resultado.erro);
+                }
+
+                exibirMensagem(
+                    "mensagemLogin",
+                    `Bem-vindo, ${resultado.cliente.nome}!`
+                );
+
+                formLogin.reset();
+
+            } catch (erro) {
+                exibirMensagem("mensagemLogin", erro.message, true);
+            }
         });
     }
+
+    // RESERVAS
+    const formReserva = document.getElementById("formReserva");
+
+    if (formReserva) {
+        formReserva.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+
+            const dados = {
+                nome: document.getElementById("nomeReserva").value.trim(),
+                email: document.getElementById("emailReserva").value.trim(),
+                telefone: document.getElementById("telefoneReserva").value.trim(),
+                data_reserva: document.getElementById("dataReserva").value,
+                horario: document.getElementById("horarioReserva").value,
+                quantidade_pessoas: Number(
+                    document.getElementById("quantidadePessoas").value
+                )
+            };
+
+            try {
+                const resposta = await fetch(`${API}/api/reservas`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dados)
+                });
+
+                const resultado = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(resultado.erro);
+                }
+
+                exibirMensagem(
+                    "mensagemReserva",
+                    `Reserva realizada com sucesso! ID: ${resultado.id}`
+                );
+
+                formReserva.reset();
+
+            } catch (erro) {
+                exibirMensagem("mensagemReserva", erro.message, true);
+            }
+        });
+    }
+
 });
