@@ -690,3 +690,257 @@ textarea:focus {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ===== DESTAQUE DA PÁGINA INICIAL ===== */
+
+.secao-inicio {
+    background: var(--creme);
+    padding: 65px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.destaque-inicio {
+    background: var(--branco);
+    max-width: 750px;
+    width: 100%;
+    padding: 45px 35px;
+    border-radius: 15px;
+    border-top: 5px solid var(--caramelo);
+    box-shadow: 0 5px 20px rgba(53, 35, 21, 0.10);
+}
+
+.subtitulo-inicio {
+    color: var(--caramelo);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.destaque-inicio h2 {
+    color: var(--marrom-escuro);
+    font-size: 32px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.destaque-inicio p {
+    color: var(--texto);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 580px;
+    margin: 0 auto 25px;
+}
+
+.destaque-inicio .btn-primario {
+    display: inline-block;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .destaque-inicio {
+        padding: 35px 20px;
+    }
+
+    .destaque-inicio h2 {
+        font-size: 25px;
+    }
+}
+
+/* Visual geral */
+body {
+    background: #fbf5ed;
+    color: #34291f;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Cabeçalho */
+.topo {
+    background: linear-gradient(135deg, #352315, #51351f);
+    padding: 25px 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+    border-bottom: 3px solid #bd8750;
+}
+
+.logo {
+    color: #fbf5ed;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #bd8750;
+}
+
+/* Menu */
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.menu a {
+    color: #fbf5ed;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 25px;
+    transition: 0.3s ease;
+}
+
+.menu a:hover {
+    background: #bd8750;
+    color: #352315;
+    transform: translateY(-2px);
+}
+
+/* Títulos das páginas */
+.titulo-pagina {
+    text-align: center;
+    color: #51351f;
+    font-size: 38px;
+    font-weight: 800;
+    margin: 45px 0 15px;
+    letter-spacing: 1px;
+}
+
+.titulo-pagina::after {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 4px;
+    background: #bd8750;
+    margin: 15px auto;
+    border-radius: 10px;
+}
+
+/* Área principal */
+.pagina,
+.container {
+    padding: 35px 5%;
+}
+
+/* Cards do cardápio */
+.produto,
+.grid-cardapio article {
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(53, 35, 21, 0.09);
+    border: 1px solid #e5d5c3;
+    transition: 0.3s ease;
+}
+
+.produto:hover,
+.grid-cardapio article:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(53, 35, 21, 0.16);
+}
+
+.produto img,
+.grid-cardapio article img {
+    width: 100%;
+    object-fit: cover;
+    transition: 0.4s ease;
+}
+
+.produto h2,
+.produto h3,
+.grid-cardapio article h2,
+.grid-cardapio article h3 {
+    color: #51351f;
+    font-weight: 700;
+}
+
+.preco {
+    color: #a66b32;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+/* Botões */
+button,
+.btn,
+.botao {
+    background: linear-gradient(135deg, #bd8750, #a66b32);
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 24px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+.botao:hover {
+    background: #51351f;
+    transform: translateY(-2px);
+}
+
+/* Campos de formulário */
+input,
+textarea,
+select {
+    border: 1px solid #d8c3ad;
+    border-radius: 10px;
+    padding: 12px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #bd8750;
+    box-shadow: 0 0 0 3px rgba(189, 135, 80, 0.15);
+}
+
+/* Rodapé */
+footer {
+    background: #352315;
+    color: #fbf5ed;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    border-top: 3px solid #bd8750;
+}
+
+/* Adaptação para celular */
+@media (max-width: 600px) {
+    .logo {
+        font-size: 25px;
+    }
+
+    .menu {
+        gap: 5px;
+    }
+
+    .menu a {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .titulo-pagina {
+        font-size: 30px;
+    }
+
+    .pagina,
+    .container {
+        padding: 25px 4%;
+    }
+}
