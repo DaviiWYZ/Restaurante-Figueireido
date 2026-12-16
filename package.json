@@ -7,9 +7,11 @@
     "start": "node server.js",
     "dev": "node server.js",
     "test:db": "node testar-db.js",
-    "test:api": "node testar-api.js"
+    "test:api": "node testar-api.js",
+    "check": "node --check server.js && node --check db.js && node --check testar-api.js && node --check testar-db.js"
   },
   "dependencies": {
+    "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "mysql2": "^3.12.0"

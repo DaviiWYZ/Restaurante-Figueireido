@@ -4,7 +4,8 @@ CREATE TABLE IF NOT EXISTS mensagens (
   nome VARCHAR(120) NOT NULL,
   email VARCHAR(254) NOT NULL,
   mensagem TEXT NOT NULL,
-  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_mensagens_criado_em (criado_em)
 );
 
 -- Depois de enviar um contato, consulte usando o ID retornado pelo POST:

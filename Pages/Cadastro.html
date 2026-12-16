@@ -13,13 +13,13 @@
 
 <header class="topo">
     <a href="../index.html" class="logo">Restaurante <span>Figueireido</span></a>
-    <nav class="menu">
+    <nav class="menu" aria-label="Navegação principal">
         <a href="../index.html">Início</a>
         <a href="cardapio.html">Cardápio</a>
         <a href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
         <a href="login.html">Login</a>
-        <a href="Cadastro.html" class="ativo">Cadastro</a>
+        <a href="Cadastro.html" class="ativo" aria-current="page">Cadastro</a>
     </nav>
 </header>
 
@@ -28,16 +28,16 @@
 
     <form class="formulario" id="formCadastro">
         <label for="nomeCadastro">Nome completo</label>
-        <input type="text" id="nomeCadastro" required>
+        <input type="text" id="nomeCadastro" autocomplete="name" maxlength="120" required>
 
         <label for="emailCadastro">E-mail</label>
-        <input type="email" id="emailCadastro" required>
+        <input type="email" id="emailCadastro" autocomplete="email" maxlength="254" required>
 
         <label for="senhaCadastro">Senha</label>
-        <input type="password" id="senhaCadastro" minlength="8" required>
+        <input type="password" id="senhaCadastro" minlength="8" autocomplete="new-password" required>
 
         <label for="confirmarSenha">Confirmar senha</label>
-        <input type="password" id="confirmarSenha" minlength="8" required>
+        <input type="password" id="confirmarSenha" minlength="8" autocomplete="new-password" required>
 
         <button type="submit">Cadastrar</button>
 

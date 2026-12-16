@@ -6,18 +6,35 @@ const cors = require("cors");
 const pool = require("./db");
 
 const app = express();
+const configuracaoBancoAusente = ["DB_HOST", "DB_USER", "DB_NAME"]
+    .filter((nome) => !process.env[nome]);
+
+function bancoConfigurado(res) {
+    if (configuracaoBancoAusente.length === 0) return true;
+
+    res.status(503).json({
+        erro: "Banco de dados não configurado. Preencha DB_HOST, DB_USER e DB_NAME no arquivo .env e reinicie o servidor."
+    });
+    return false;
+}
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "32kb" }));
+app.use(express.urlencoded({ extended: false }));
+app.use("/CSS", express.static(__dirname + "/CSS"));
+app.use("/JS", express.static(__dirname + "/JS"));
+app.use("/DATA", express.static(__dirname + "/DATA"));
+app.use("/Pages", express.static(__dirname + "/Pages"));
+app.use("/Imagens", express.static(__dirname + "/Imagens"));
 
 app.get("/", (req, res) => {
-    res.json({
-        mensagem: "Servidor do Restaurante Figueireido funcionando!"
-    });
+    res.sendFile(__dirname + "/index.html");
 });
 
 // TESTAR CONEXÃO
 app.get("/api/status", async (req, res) => {
+    if (!bancoConfigurado(res)) return;
+
     try {
         await pool.query("SELECT 1");
 
@@ -34,16 +51,23 @@ app.get("/api/status", async (req, res) => {
 
 // REGISTRAR MENSAGEM
 app.post("/api/mensagens", async (req, res) => {
+    if (!bancoConfigurado(res)) return;
+
     try {
         const { nome, email, mensagem } = req.body;
+        const emailValido = typeof email === "string"
+            && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
         if (
             typeof nome !== "string" ||
             typeof email !== "string" ||
             typeof mensagem !== "string" ||
             !nome.trim() ||
-            !email.trim() ||
-            mensagem.trim().length < 10
+            nome.trim().length > 120 ||
+            !emailValido ||
+            email.trim().length > 254 ||
+            mensagem.trim().length < 10 ||
+            mensagem.trim().length > 5000
         ) {
             return res.status(400).json({
                 erro: "Preencha todos os campos corretamente."
@@ -73,6 +97,8 @@ app.post("/api/mensagens", async (req, res) => {
 
 // CONSULTAR MENSAGEM PELO ID
 app.get("/api/mensagens/:id", async (req, res) => {
+    if (!bancoConfigurado(res)) return;
+
     try {
         const id = Number(req.params.id);
 
@@ -102,6 +128,14 @@ app.get("/api/mensagens/:id", async (req, res) => {
             erro: "Erro ao consultar mensagem."
         });
     }
+});
+
+app.use((req, res) => {
+    if (req.path.startsWith("/api/")) {
+        return res.status(404).json({ erro: "Rota da API não encontrada." });
+    }
+
+    res.status(404).sendFile(__dirname + "/index.html");
 });
 
 const PORTA = process.env.PORT || 3000;

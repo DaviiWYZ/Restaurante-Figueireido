@@ -20,6 +20,15 @@ body {
     line-height: 1.6;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+:focus-visible {
+    outline: 3px solid #f2c28e;
+    outline-offset: 3px;
+}
+
 a {
     color: inherit;
 }
@@ -257,6 +266,35 @@ textarea:focus {
 
 .rodape a {
     color: #f2c28e;
+}
+
+.secao-cardapio {
+    margin-top: 35px;
+}
+
+.carrinho-topo,
+.total-carrinho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.total-carrinho {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+}
+
+.item-carrinho strong,
+.item-carrinho span {
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 @media (max-width: 800px) {
