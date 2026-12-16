@@ -1,4 +1,6 @@
 
+/* ===== VARIÁVEIS ===== */
+
 :root {
     --marrom: #51351f;
     --marrom-escuro: #352315;
@@ -6,7 +8,11 @@
     --creme: #fbf5ed;
     --branco: #ffffff;
     --borda: #e5d5c3;
+    --texto: #34291f;
 }
+
+
+/* ===== CONFIGURAÇÕES GERAIS ===== */
 
 * {
     box-sizing: border-box;
@@ -15,7 +21,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    color: #34291f;
+    color: var(--texto);
     background: var(--creme);
     line-height: 1.6;
 }
@@ -23,6 +29,9 @@ body {
 a {
     color: inherit;
 }
+
+
+/* ===== CABEÇALHO ===== */
 
 .topo {
     display: flex;
@@ -57,6 +66,7 @@ a {
     color: white;
     text-decoration: none;
     border-radius: 8px;
+    transition: 0.3s;
 }
 
 .menu a:hover,
@@ -65,15 +75,25 @@ a {
     background: #f2c28e;
 }
 
+
+/* ===== CONTAINER ===== */
+
 .container {
     width: min(1100px, 90%);
     margin: auto;
 }
 
+
+/* ===== PÁGINA INICIAL ===== */
+
 .hero {
     padding: 85px 6%;
     text-align: center;
-    background: linear-gradient(135deg, #f3dfc8, #e8c49e);
+    background: linear-gradient(
+        135deg,
+        #f3dfc8,
+        #e8c49e
+    );
 }
 
 .hero h1 {
@@ -86,6 +106,9 @@ a {
     max-width: 650px;
     margin: 0 auto 25px;
 }
+
+
+/* ===== PÁGINAS ===== */
 
 .pagina {
     padding: 50px 0 65px;
@@ -110,6 +133,9 @@ a {
     text-align: center;
     margin-bottom: 30px;
 }
+
+
+/* ===== CARDS E GRID ===== */
 
 .cards,
 .grid-cardapio {
@@ -148,6 +174,9 @@ a {
     font-weight: bold;
 }
 
+
+/* ===== BOTÕES ===== */
+
 button,
 .btn-primario,
 .btn-secundario {
@@ -178,6 +207,9 @@ button:hover,
 .btn-secundario:hover {
     opacity: .85;
 }
+
+
+/* ===== FORMULÁRIOS ===== */
 
 .formulario {
     display: flex;
@@ -220,6 +252,9 @@ textarea:focus {
     color: #9b3028;
 }
 
+
+/* ===== CARRINHO ===== */
+
 .carrinho {
     margin-top: 35px;
     padding: 22px;
@@ -248,6 +283,103 @@ textarea:focus {
     background: #8b3d2e;
 }
 
+
+/* ========================================
+   PÁGINA SOBRE
+======================================== */
+
+.sobre-pagina {
+    min-height: 70vh;
+    padding: 60px 0;
+    background: linear-gradient(
+        135deg,
+        #fbf5ed,
+        #f0e2d1
+    );
+}
+
+.sobre-pagina .titulo-pagina {
+    font-size: 36px;
+    margin: 0 0 35px;
+    color: var(--marrom-escuro);
+}
+
+.sobre-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+
+    padding: 45px;
+
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(53, 35, 21, 0.10);
+}
+
+.sobre-conteudo {
+    text-align: center;
+}
+
+.sobre-conteudo h2 {
+    color: var(--marrom);
+    font-size: 30px;
+    margin: 0 0 18px;
+}
+
+.sobre-conteudo h3 {
+    color: var(--marrom);
+    font-size: 23px;
+    margin: 28px 0 12px;
+}
+
+.sobre-conteudo p {
+    max-width: 800px;
+    margin: 0 auto;
+    color: #655447;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.sobre-valores {
+    display: table;
+    margin: 0 auto;
+    padding-left: 25px;
+
+    color: var(--texto);
+    text-align: left;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.sobre-acoes {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.sobre-acoes .btn-primario {
+    padding: 13px 22px;
+    background: var(--marrom);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sobre-acoes .btn-primario:hover {
+    background: var(--caramelo);
+    opacity: 1;
+}
+
+
+/* ===== RODAPÉ ===== */
+
 .rodape {
     padding: 25px;
     color: white;
@@ -255,11 +387,21 @@ textarea:focus {
     text-align: center;
 }
 
+.rodape p {
+    margin: 0;
+}
+
 .rodape a {
     color: #f2c28e;
 }
 
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
 @media (max-width: 800px) {
+
     .topo {
         flex-direction: column;
     }
@@ -268,9 +410,11 @@ textarea:focus {
     .grid-cardapio {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
 
 @media (max-width: 550px) {
+
     .cards,
     .grid-cardapio {
         grid-template-columns: 1fr;
@@ -284,4 +428,111 @@ textarea:focus {
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .sobre-pagina {
+        padding: 35px 0;
+    }
+
+    .sobre-pagina .titulo-pagina {
+        font-size: 29px;
+    }
+
+    .sobre-card {
+        padding: 25px 18px;
+    }
+
+    .sobre-conteudo h2 {
+        font-size: 25px;
+    }
+
+    .sobre-acoes {
+        justify-content: center;
+    }
+
 }
+
+
+/* ===== BLOCOS DA PÁGINA SOBRE ===== */
+
+.sobre-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: 0 8px 22px #35231512;
+}
+
+.sobre-bloco {
+    padding: 25px;
+    background: #6e4c32;
+    border-radius: 12px;
+    text-align: center;
+    color: #fbf5ed;
+    border-left: 5px solid #bd8750;
+}
+
+.sobre-bloco h2,
+.sobre-bloco h3 {
+    color: #f2c28e;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.sobre-bloco h2 {
+    font-size: 26px;
+}
+
+.sobre-bloco h3 {
+    font-size: 22px;
+}
+
+.sobre-bloco p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.8;
+    color: #fbf5ed;
+}
+
+.sobre-valores {
+    display: inline-block;
+    text-align: left;
+    line-height: 2;
+    color: #fbf5ed;
+    margin-bottom: 0;
+}
+
+.sobre-acoes {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+}
+
+.sobre-acoes .btn-primario {
+    background: #744a2b;
+    color: white;
+    transition: 0.3s;
+}
+
+.sobre-acoes .btn-primario:hover {
+    background: #bd8750;
+}
+
+@media (max-width: 550px) {
+    .sobre-card {
+        padding: 18px;
+    }
+
+    .sobre-bloco {
+        padding: 20px 15px;
+    }
+
+    .sobre-acoes {
+        justify-content: center;
+    }
+}
+
