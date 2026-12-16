@@ -11,7 +11,6 @@
     --texto: #34291f;
 }
 
-
 /* ===== CONFIGURAÇÕES GERAIS ===== */
 
 * {
@@ -38,7 +37,6 @@ html {
 a {
     color: inherit;
 }
-
 
 /* ===== CABEÇALHO ===== */
 
@@ -84,7 +82,6 @@ a {
     background: #f2c28e;
 }
 
-
 /* ===== CONTAINER ===== */
 
 .container {
@@ -92,17 +89,12 @@ a {
     margin: auto;
 }
 
-
 /* ===== PÁGINA INICIAL ===== */
 
 .hero {
     padding: 85px 6%;
     text-align: center;
-    background: linear-gradient(
-        135deg,
-        #f3dfc8,
-        #e8c49e
-    );
+    background: linear-gradient(135deg, #f3dfc8, #e8c49e);
 }
 
 .hero h1 {
@@ -115,7 +107,6 @@ a {
     max-width: 650px;
     margin: 0 auto 25px;
 }
-
 
 /* ===== PÁGINAS ===== */
 
@@ -142,7 +133,6 @@ a {
     text-align: center;
     margin-bottom: 30px;
 }
-
 
 /* ===== CARDS E GRID ===== */
 
@@ -183,6 +173,48 @@ a {
     font-weight: bold;
 }
 
+/* ===== CARDÁPIO ===== */
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    width: min(1000px, 90%);
+    margin: 30px auto;
+}
+
+.produto {
+    padding: 15px;
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: 0 8px 22px #35231512;
+    text-align: center;
+    overflow: hidden;
+}
+
+.produto img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.produto h3 {
+    font-size: 18px;
+    margin: 12px 0 5px;
+}
+
+.produto p {
+    font-size: 16px;
+    margin: 5px 0 12px;
+}
+
+.produto button {
+    padding: 9px 12px;
+    font-size: 14px;
+}
 
 /* ===== BOTÕES ===== */
 
@@ -216,7 +248,6 @@ button:hover,
 .btn-secundario:hover {
     opacity: .85;
 }
-
 
 /* ===== FORMULÁRIOS ===== */
 
@@ -261,11 +292,11 @@ textarea:focus {
     color: #9b3028;
 }
 
-
 /* ===== CARRINHO ===== */
 
 .carrinho {
-    margin-top: 35px;
+    width: min(1000px, 90%);
+    margin: 35px auto;
     padding: 22px;
     border: 1px solid var(--borda);
     border-radius: 14px;
@@ -292,19 +323,12 @@ textarea:focus {
     background: #8b3d2e;
 }
 
-
-/* ========================================
-   PÁGINA SOBRE
-======================================== */
+/* ===== PÁGINA SOBRE ===== */
 
 .sobre-pagina {
     min-height: 70vh;
     padding: 60px 0;
-    background: linear-gradient(
-        135deg,
-        #fbf5ed,
-        #f0e2d1
-    );
+    background: linear-gradient(135deg, #fbf5ed, #f0e2d1);
 }
 
 .sobre-pagina .titulo-pagina {
@@ -314,21 +338,17 @@ textarea:focus {
 }
 
 .sobre-card {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 25px;
-
-    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 90%;
     max-width: 1000px;
     margin: 0 auto;
-
-    padding: 45px;
-
-    background: var(--branco);
+    padding: 30px;
+    background: white;
     border: 1px solid var(--borda);
     border-radius: 14px;
-
-    box-shadow: 0 8px 25px rgba(53, 35, 21, 0.10);
+    box-shadow: 0 8px 22px #35231512;
 }
 
 .sobre-conteudo {
@@ -356,124 +376,11 @@ textarea:focus {
 }
 
 .sobre-valores {
-    display: table;
-    margin: 0 auto;
-    padding-left: 25px;
-
-    color: var(--texto);
+    display: inline-block;
     text-align: left;
-    font-size: 16px;
     line-height: 2;
-}
-
-.sobre-acoes {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    width: 100%;
-    margin-top: 10px;
-}
-
-.sobre-acoes .btn-primario {
-    padding: 13px 22px;
-    background: var(--marrom);
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.sobre-acoes .btn-primario:hover {
-    background: var(--caramelo);
-    opacity: 1;
-}
-
-
-/* ===== RODAPÉ ===== */
-
-.rodape {
-    padding: 25px;
-    color: white;
-    background: var(--marrom);
-    text-align: center;
-}
-
-.rodape p {
-    margin: 0;
-}
-
-.rodape a {
-    color: #f2c28e;
-}
-
-
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
-
-@media (max-width: 800px) {
-
-    .topo {
-        flex-direction: column;
-    }
-
-    .cards,
-    .grid-cardapio {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-@media (max-width: 550px) {
-
-    .cards,
-    .grid-cardapio {
-        grid-template-columns: 1fr;
-    }
-
-    .menu {
-        justify-content: center;
-    }
-
-    .item-carrinho {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .sobre-pagina {
-        padding: 35px 0;
-    }
-
-    .sobre-pagina .titulo-pagina {
-        font-size: 29px;
-    }
-
-    .sobre-card {
-        padding: 25px 18px;
-    }
-
-    .sobre-conteudo h2 {
-        font-size: 25px;
-    }
-
-    .sobre-acoes {
-        justify-content: center;
-    }
-
-}
-
-
-/* ===== BLOCOS DA PÁGINA SOBRE ===== */
-
-.sobre-card {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 30px;
-    background: white;
-    border: 1px solid var(--borda);
-    border-radius: 14px;
-    box-shadow: 0 8px 22px #35231512;
+    color: var(--texto);
+    margin-bottom: 0;
 }
 
 .sobre-bloco {
@@ -507,33 +414,88 @@ textarea:focus {
     color: #fbf5ed;
 }
 
-.sobre-valores {
-    display: inline-block;
-    text-align: left;
-    line-height: 2;
-    color: #fbf5ed;
-    margin-bottom: 0;
-}
-
 .sobre-acoes {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    width: 100%;
     margin-top: 5px;
 }
 
 .sobre-acoes .btn-primario {
+    padding: 13px 22px;
     background: #744a2b;
     color: white;
+    border-radius: 8px;
     transition: 0.3s;
 }
 
 .sobre-acoes .btn-primario:hover {
     background: #bd8750;
+    opacity: 1;
+}
+
+/* ===== RODAPÉ ===== */
+
+.rodape {
+    padding: 25px;
+    color: white;
+    background: var(--marrom);
+    text-align: center;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+.rodape a {
+    color: #f2c28e;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 800px) {
+    .topo {
+        flex-direction: column;
+    }
+
+    .cards,
+    .grid-cardapio,
+    .produtos {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 550px) {
+    .cards,
+    .grid-cardapio,
+    .produtos {
+        grid-template-columns: 1fr;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .item-carrinho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sobre-pagina {
+        padding: 35px 0;
+    }
+
+    .sobre-pagina .titulo-pagina {
+        font-size: 29px;
+    }
+
     .sobre-card {
         padding: 18px;
+    }
+
+    .sobre-conteudo h2 {
+        font-size: 25px;
     }
 
     .sobre-bloco {
@@ -543,5 +505,188 @@ textarea:focus {
     .sobre-acoes {
         justify-content: center;
     }
+
+    .produto img {
+        height: 180px;
+    }
 }
 
+
+/* ===== CORREÇÃO DO CABEÇALHO E MENU ===== */
+
+.topo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    padding: 20px 6%;
+    background: var(--marrom);
+    color: white;
+}
+
+.topo h1 {
+    margin: 0;
+    color: white;
+    font-size: 28px;
+    text-align: center;
+}
+
+.topo .logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.topo nav,
+.topo .menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.topo nav a,
+.topo .menu a {
+    padding: 9px 12px;
+    color: white;
+    background: transparent;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.topo nav a:hover,
+.topo .menu a:hover {
+    color: var(--marrom-escuro);
+    background: #f2c28e;
+}
+
+
+/* ===== NOVO VISUAL DA PÁGINA SOBRE ===== */
+
+.sobre-pagina {
+    min-height: 75vh;
+    padding: 55px 20px 70px;
+    background:
+        radial-gradient(circle at top left, #f0dfcc, transparent 45%),
+        linear-gradient(135deg, #fbf5ed, #ead6c0);
+}
+
+.sobre-pagina .titulo-pagina {
+    font-size: 36px;
+    color: var(--marrom-escuro);
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.sobre-card {
+    width: min(950px, 95%);
+    margin: 0 auto;
+    padding: 45px;
+    display: block;
+    background: #ffffff;
+    border: 1px solid var(--borda);
+    border-top: 6px solid var(--caramelo);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(53, 35, 21, 0.12);
+}
+
+.sobre-conteudo {
+    text-align: center;
+}
+
+.sobre-conteudo h2 {
+    color: var(--marrom);
+    font-size: 30px;
+    margin: 0 0 15px;
+}
+
+.sobre-conteudo h3 {
+    display: inline-block;
+    margin: 30px 0 12px;
+    padding: 9px 20px;
+    color: var(--marrom);
+    background: #f5e5d2;
+    border-left: 4px solid var(--caramelo);
+    border-radius: 6px;
+    font-size: 21px;
+}
+
+.sobre-conteudo p {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #655447;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.sobre-valores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 650px;
+    margin: 15px auto 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.sobre-valores li {
+    padding: 13px;
+    color: var(--marrom);
+    background: #fbf5ed;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.sobre-valores li:hover {
+    background: #f0dfcc;
+    transform: translateY(-3px);
+}
+
+.sobre-acoes {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.sobre-acoes .btn-primario {
+    padding: 13px 25px;
+    color: white;
+    background: var(--marrom);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sobre-acoes .btn-primario:hover {
+    background: var(--caramelo);
+}
+
+/* ===== CELULAR ===== */
+
+@media (max-width: 550px) {
+    .sobre-pagina {
+        padding: 35px 12px 45px;
+    }
+
+    .sobre-pagina .titulo-pagina {
+        font-size: 29px;
+    }
+
+    .sobre-card {
+        padding: 25px 18px;
+    }
+
+    .sobre-conteudo h2 {
+        font-size: 25px;
+    }
+
+    .sobre-valores {
+        grid-template-columns: 1fr;
+    }
+}

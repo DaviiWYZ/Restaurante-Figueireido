@@ -1,9 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Cardápio | Restaurante Figueireido</title>
 
     <link rel="stylesheet" href="../CSS/Styles.css">
@@ -11,11 +11,14 @@
 </head>
 
 <body>
+
 <header class="topo">
-    <a href="../index.html" class="logo">Restaurante <span>Figueireido</span></a>
-    <nav class="menu" aria-label="Navegação principal">
+    <h1>Restaurante Figueireido</h1>
+
+    <nav>
         <a href="../index.html">Início</a>
-        <a href="cardapio.html" class="ativo" aria-current="page">Cardápio</a>
+        <a href="reservas.html">Reservas</a>
+        <a href="cardapio.html">Cardápio</a>
         <a href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
         <a href="login.html">Login</a>
@@ -23,83 +26,63 @@
     </nav>
 </header>
 
-<main class="pagina container">
+<main>
+    <section class="cardapio">
+        <h2>Nosso Cardápio</h2>
+        <p>Conheça algumas das nossas especialidades.</p>
 
-    <h1 class="titulo-pagina">Nosso Cardápio</h1>
+        <div class="produtos">
 
-    <p class="subtitulo-pagina">
-        Confira nossas opções e adicione seus pratos favoritos ao carrinho.
-    </p>
-
-    <section class="secao-cardapio">
-        <h2>Pratos principais</h2>
-
-        <div class="grid-cardapio">
-
-            <article>
-                <h3>Paillard de filet</h3>
+            <article class="produto">
                 <img src="../Imagens/imagen1.jpg" alt="Paillard de filet">
-                <p>Filé bovino preparado em corte fino.</p>
-                <span class="preco">R$ 68,00</span>
-                <button type="button" data-adicionar="Paillard de filet">
+                <h3>Paillard de filet</h3>
+                <p>R$ 68,00</p>
+                <button onclick="adicionarCarrinho('Paillard de filet', 68)">
                     Adicionar ao carrinho
                 </button>
             </article>
 
-            <article>
-                <h3>Risoto de camarão</h3>
+            <article class="produto">
                 <img src="../Imagens/imagen2.jpg" alt="Risoto de camarão">
-                <p>Risoto cremoso preparado com camarões.</p>
-                <span class="preco">R$ 48,00</span>
-                <button type="button" data-adicionar="Risoto de camarão">
+                <h3>Risoto de camarão</h3>
+                <p>R$ 48,00</p>
+                <button onclick="adicionarCarrinho('Risoto de camarão', 48)">
                     Adicionar ao carrinho
                 </button>
             </article>
 
-            <article>
-                <h3>Steak tartare</h3>
+            <article class="produto">
                 <img src="../Imagens/imagen3.jpg" alt="Steak tartare">
-                <p>Receita clássica de inspiração francesa.</p>
-                <span class="preco">R$ 82,00</span>
-                <button type="button" data-adicionar="Steak tartare">
+                <h3>Steak tartare</h3>
+                <p>R$ 82,00</p>
+                <button onclick="adicionarCarrinho('Steak tartare', 82)">
                     Adicionar ao carrinho
                 </button>
             </article>
 
-        </div>
-    </section>
-
-    <section class="secao-cardapio">
-        <h2>Sobremesas</h2>
-
-        <div class="grid-cardapio">
-
-            <article>
-                <h3>Cheesecake</h3>
+            <article class="produto">
                 <img src="../Imagens/imagen4.jpg" alt="Cheesecake">
-                <p>Sobremesa cremosa com base crocante.</p>
-                <span class="preco">R$ 62,00</span>
-                <button type="button" data-adicionar="Cheesecake">
+                <h3>Cheesecake</h3>
+                <p>R$ 62,00</p>
+                <button onclick="adicionarCarrinho('Cheesecake', 62)">
                     Adicionar ao carrinho
                 </button>
             </article>
 
-            <article>
-                <h3>Petit Gâteau</h3>
+            <article class="produto">
                 <img src="../Imagens/imagen5.jpg" alt="Petit Gâteau">
-                <p>Bolinho de chocolate com interior cremoso.</p>
-                <span class="preco">R$ 47,00</span>
-                <button type="button" data-adicionar="Petit Gâteau">
+                <h3>Petit Gâteau</h3>
+                <p>R$ 47,00</p>
+                <button onclick="adicionarCarrinho('Petit Gâteau', 47)">
                     Adicionar ao carrinho
                 </button>
             </article>
 
-            <article>
-                <h3>Crème brûlée</h3>
+            <article class="produto">
                 <img src="../Imagens/imagen6.jpg" alt="Crème brûlée">
-                <p>Creme de baunilha com cobertura caramelizada.</p>
-                <span class="preco">R$ 39,00</span>
-                <button type="button" data-adicionar="Crème brûlée">
+                <h3>Crème brûlée</h3>
+                <p>R$ 39,00</p>
+                <button onclick="adicionarCarrinho('Crème brûlée', 39)">
                     Adicionar ao carrinho
                 </button>
             </article>
@@ -108,34 +91,25 @@
     </section>
 
     <section class="carrinho">
-        <h2>
-            Seu carrinho (
-            <span id="contadorCarrinho">0</span>
-            itens)
-        </h2>
+        <h2>Meu Carrinho</h2>
 
-        <div id="itensCarrinho" aria-live="polite"></div>
+        <p>Itens no carrinho: <span id="contadorCarrinho">0</span></p>
 
-        <h3>
-            Total:
-            <span id="totalCarrinho">R$ 0,00</span>
-        </h3>
+        <div id="itensCarrinho"></div>
 
-        <button type="button" id="limparCarrinho">
+        <h3>Total: R$ <span id="totalCarrinho">0.00</span></h3>
+
+        <button id="limparCarrinho" onclick="limparCarrinho()">
             Limpar carrinho
         </button>
 
-        <p id="mensagemCarrinho" class="mensagem" aria-live="polite"></p>
+        <p id="mensagemCarrinho"></p>
     </section>
-
 </main>
 
-<footer class="rodape">
-    <p>© 2026 Restaurante Figueireido. Todos os direitos reservados.</p>
+<footer>
+    <p>&copy; 2026 Restaurante Figueireido. Todos os direitos reservados.</p>
 </footer>
-<<<<<<< HEAD
 
-=======
->>>>>>> origin/master
 </body>
 </html>

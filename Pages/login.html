@@ -1,53 +1,43 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Restaurante Figueireido</title>
-
     <link rel="stylesheet" href="../CSS/Styles.css">
     <script src="../JS/formularios.js" defer></script>
 </head>
 <body>
-<header class="topo">
-    <a href="../index.html" class="logo">
-        Restaurante <span>Figueireido</span>
-    </a>
 
+<header class="topo">
+    <a href="../index.html" class="logo">Restaurante <span>Figueireido</span></a>
     <nav class="menu">
         <a href="../index.html">Início</a>
+        <a href="reservas.html">Reservas</a>
         <a href="cardapio.html">Cardápio</a>
         <a href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
-        <a href="login.html" class="ativo" aria-current="page">Login</a>
+        <a href="login.html">Login</a>
         <a href="Cadastro.html">Cadastro</a>
     </nav>
 </header>
 
 <main class="pagina container">
-
     <h1 class="titulo-pagina">Acesse sua conta</h1>
 
-    <p class="subtitulo-pagina">
-        Entre com seus dados para acessar sua conta.
-    </p>
-
     <form class="formulario" id="formLogin">
-
         <label for="emailLogin">E-mail</label>
-        <input type="email" id="emailLogin" autocomplete="email" required>
+        <input type="email" id="emailLogin" required>
+
         <label for="senhaLogin">Senha</label>
-        <input type="password" id="senhaLogin" autocomplete="current-password" required>
+        <input type="password" id="senhaLogin" required>
+
         <button type="submit">Entrar</button>
-        <p id="mensagemLogin" class="mensagem" aria-live="polite"></p>
+        <p id="mensagemLogin" aria-live="polite"></p>
 
-        <p>
-            Ainda não tem conta?
-            <a href="Cadastro.html">Cadastre-se</a>.
-        </p>
-
+        <p>Ainda não tem conta? <a href="Cadastro.html">Cadastre-se</a>.</p>
     </form>
-
 </main>
 
 <footer class="rodape">
