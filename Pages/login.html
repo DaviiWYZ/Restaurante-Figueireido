@@ -1,18 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Login | Restaurante Figueireido</title>
 
     <link rel="stylesheet" href="../CSS/Styles.css">
     <script src="../JS/formularios.js" defer></script>
 </head>
-
 <body>
-
 <header class="topo">
     <a href="../index.html" class="logo">
         Restaurante <span>Figueireido</span>
@@ -23,7 +19,7 @@
         <a href="cardapio.html">Cardápio</a>
         <a href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
-        <a href="login.html" class="ativo">Login</a>
+        <a href="login.html" class="ativo" aria-current="page">Login</a>
         <a href="Cadastro.html">Cadastro</a>
     </nav>
 </header>
@@ -39,13 +35,10 @@
     <form class="formulario" id="formLogin">
 
         <label for="emailLogin">E-mail</label>
-        <input type="email" id="emailLogin" required>
-
+        <input type="email" id="emailLogin" autocomplete="email" required>
         <label for="senhaLogin">Senha</label>
-        <input type="password" id="senhaLogin" required>
-
+        <input type="password" id="senhaLogin" autocomplete="current-password" required>
         <button type="submit">Entrar</button>
-
         <p id="mensagemLogin" class="mensagem" aria-live="polite"></p>
 
         <p>
@@ -60,6 +53,5 @@
 <footer class="rodape">
     <p>© 2026 Restaurante Figueireido. Todos os direitos reservados.</p>
 </footer>
-
 </body>
 </html>

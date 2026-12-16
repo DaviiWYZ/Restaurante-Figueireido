@@ -26,6 +26,15 @@ body {
     line-height: 1.6;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+:focus-visible {
+    outline: 3px solid #f2c28e;
+    outline-offset: 3px;
+}
+
 a {
     color: inherit;
 }
@@ -469,7 +478,7 @@ textarea:focus {
 
 .sobre-bloco {
     padding: 25px;
-    background: #6e4c32;
+    background: #7c4f2d;
     border-radius: 12px;
     text-align: center;
     color: #fbf5ed;

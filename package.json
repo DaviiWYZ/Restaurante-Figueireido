@@ -7,7 +7,8 @@
     "start": "node server.js",
     "dev": "node server.js",
     "test:db": "node testar-db.js",
-    "test:api": "node testar-api.js"
+    "test:api": "node testar-api.js",
+    "check": "node --check server.js && node --check db.js && node --check testar-api.js && node --check testar-db.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
