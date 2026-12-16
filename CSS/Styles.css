@@ -78,7 +78,7 @@ a {
 
 .menu a:hover,
 .menu a.ativo {
-    color: var(--marrom-escuro);
+    color: #8d6a47;
     background: #f2c28e;
 }
 
