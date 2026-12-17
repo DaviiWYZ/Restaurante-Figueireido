@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -31,62 +30,9 @@
         <h2>Nosso Cardápio</h2>
         <p>Conheça algumas das nossas especialidades.</p>
 
-        <div class="produtos">
-
-            <article class="produto">
-                <img src="../Imagens/imagen1.jpg" alt="Paillard de filet">
-                <h3>Paillard de filet</h3>
-                <p>R$ 68,00</p>
-                <button onclick="adicionarCarrinho('Paillard de filet', 68)">
-                    Adicionar ao carrinho
-                </button>
-            </article>
-
-            <article class="produto">
-                <img src="../Imagens/imagen2.jpg" alt="Risoto de camarão">
-                <h3>Risoto de camarão</h3>
-                <p>R$ 48,00</p>
-                <button onclick="adicionarCarrinho('Risoto de camarão', 48)">
-                    Adicionar ao carrinho
-                </button>
-            </article>
-
-            <article class="produto">
-                <img src="../Imagens/imagen3.jpg" alt="Steak tartare">
-                <h3>Steak tartare</h3>
-                <p>R$ 82,00</p>
-                <button onclick="adicionarCarrinho('Steak tartare', 82)">
-                    Adicionar ao carrinho
-                </button>
-            </article>
-
-            <article class="produto">
-                <img src="../Imagens/imagen4.jpg" alt="Cheesecake">
-                <h3>Cheesecake</h3>
-                <p>R$ 62,00</p>
-                <button onclick="adicionarCarrinho('Cheesecake', 62)">
-                    Adicionar ao carrinho
-                </button>
-            </article>
-
-            <article class="produto">
-                <img src="../Imagens/imagen5.jpg" alt="Petit Gâteau">
-                <h3>Petit Gâteau</h3>
-                <p>R$ 47,00</p>
-                <button onclick="adicionarCarrinho('Petit Gâteau', 47)">
-                    Adicionar ao carrinho
-                </button>
-            </article>
-
-            <article class="produto">
-                <img src="../Imagens/imagen6.jpg" alt="Crème brûlée">
-                <h3>Crème brûlée</h3>
-                <p>R$ 39,00</p>
-                <button onclick="adicionarCarrinho('Crème brûlée', 39)">
-                    Adicionar ao carrinho
-                </button>
-            </article>
-
+        <!-- Produtos carregados diretamente do banco de dados -->
+        <div class="produtos" id="listaProdutos">
+            <p>Carregando produtos...</p>
         </div>
     </section>
 
@@ -99,7 +45,7 @@
 
         <h3>Total: R$ <span id="totalCarrinho">0.00</span></h3>
 
-        <button id="limparCarrinho" onclick="limparCarrinho()">
+        <button id="limparCarrinho">
             Limpar carrinho
         </button>
 

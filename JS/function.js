@@ -1,13 +1,16 @@
-const produtos = [
-    { nome: "Paillard de filet", preco: 68 },
-    { nome: "Risoto de camarão", preco: 48 },
-    { nome: "Steak tartare", preco: 82 },
-    { nome: "Cheesecake", preco: 62 },
-    { nome: "Petit Gâteau", preco: 47 },
-    { nome: "Crème brûlée", preco: 39 }
-];
+
+let produtos = [];
 
 const CHAVE = "figueireido-carrinho";
+
+const imagensProdutos = {
+    "Paillard de filet": "../Imagens/imagen1.jpg",
+    "Risoto de camarão": "../Imagens/imagen2.jpg",
+    "Steak tartare": "../Imagens/imagen3.jpg",
+    "Cheesecake": "../Imagens/imagen4.jpg",
+    "Petit Gâteau": "../Imagens/imagen5.jpg",
+    "Crème brûlée": "../Imagens/imagen6.jpg"
+};
 
 let carrinho = [];
 
@@ -18,33 +21,95 @@ try {
     carrinho = [];
 }
 
+// SALVAR CARRINHO
 function salvar() {
     localStorage.setItem(CHAVE, JSON.stringify(carrinho));
 }
 
+// FORMATAR PREÇO
 function moeda(valor) {
-    return valor.toLocaleString("pt-BR", {
+    return Number(valor).toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL"
     });
 }
 
+// MOSTRAR MENSAGEM
 function mensagem(texto) {
     const elemento = document.querySelector("#mensagemCarrinho");
     if (elemento) elemento.textContent = texto;
 }
 
-function adicionarCarrinho(nome) {
-    const produto = produtos.find(item => item.nome === nome);
+// BUSCAR PRODUTOS DO BANCO
+async function carregarProdutos() {
+    const lista = document.querySelector("#listaProdutos");
 
-    if (!produto) return;
+    if (!lista) return;
 
+    try {
+        const resposta = await fetch("/api/produtos");
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar produtos.");
+        }
+
+        produtos = await resposta.json();
+
+        lista.replaceChildren();
+
+        if (produtos.length === 0) {
+            lista.textContent = "Nenhum produto disponível.";
+            return;
+        }
+
+        produtos.forEach(produto => {
+            const artigo = document.createElement("article");
+            artigo.className = "produto";
+
+            const imagem = document.createElement("img");
+            imagem.src = produto.imagem || imagensProdutos[produto.nome] || "";
+            imagem.alt = produto.nome;
+
+            const nome = document.createElement("h3");
+            nome.textContent = produto.nome;
+
+            const descricao = document.createElement("p");
+            descricao.textContent = produto.descricao || "";
+
+            const preco = document.createElement("p");
+            preco.textContent = moeda(produto.preco);
+
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.textContent = "Adicionar ao carrinho";
+
+            botao.addEventListener("click", () => {
+                adicionarCarrinho(produto.nome, Number(produto.preco));
+            });
+
+            artigo.append(imagem, nome, descricao, preco, botao);
+            lista.appendChild(artigo);
+        });
+
+    } catch (erro) {
+        console.error("Erro ao carregar produtos:", erro);
+
+        lista.textContent = "Não foi possível carregar o cardápio.";
+    }
+}
+
+// ADICIONAR AO CARRINHO
+function adicionarCarrinho(nome, preco) {
     const existente = carrinho.find(item => item.nome === nome);
 
     if (existente) {
         existente.quantidade++;
     } else {
-        carrinho.push({ ...produto, quantidade: 1 });
+        carrinho.push({
+            nome,
+            preco: Number(preco),
+            quantidade: 1
+        });
     }
 
     salvar();
@@ -52,6 +117,7 @@ function adicionarCarrinho(nome) {
     mensagem(`${nome} adicionado ao carrinho.`);
 }
 
+// ALTERAR QUANTIDADE
 function alterarQuantidade(nome, valor) {
     const item = carrinho.find(produto => produto.nome === nome);
 
@@ -67,12 +133,15 @@ function alterarQuantidade(nome, valor) {
     renderizarCarrinho();
 }
 
+// REMOVER PRODUTO
 function removerProduto(nome) {
     carrinho = carrinho.filter(item => item.nome !== nome);
+
     salvar();
     renderizarCarrinho();
 }
 
+// MOSTRAR CARRINHO
 function renderizarCarrinho() {
     const lista = document.querySelector("#itensCarrinho");
     const totalElemento = document.querySelector("#totalCarrinho");
@@ -96,6 +165,7 @@ function renderizarCarrinho() {
         linha.className = "item-carrinho";
 
         const descricao = document.createElement("div");
+
         const nome = document.createElement("strong");
         nome.textContent = item.nome;
 
@@ -111,9 +181,9 @@ function renderizarCarrinho() {
         const menos = document.createElement("button");
         menos.type = "button";
         menos.textContent = "-";
-        menos.addEventListener("click", () =>
-            alterarQuantidade(item.nome, -1)
-        );
+        menos.addEventListener("click", () => {
+            alterarQuantidade(item.nome, -1);
+        });
 
         const qtd = document.createElement("span");
         qtd.textContent = item.quantidade;
@@ -121,20 +191,21 @@ function renderizarCarrinho() {
         const mais = document.createElement("button");
         mais.type = "button";
         mais.textContent = "+";
-        mais.addEventListener("click", () =>
-            alterarQuantidade(item.nome, 1)
-        );
+        mais.addEventListener("click", () => {
+            alterarQuantidade(item.nome, 1);
+        });
 
         const remover = document.createElement("button");
         remover.type = "button";
         remover.className = "botao-remover";
         remover.textContent = "Remover";
-        remover.addEventListener("click", () =>
-            removerProduto(item.nome)
-        );
+        remover.addEventListener("click", () => {
+            removerProduto(item.nome);
+        });
 
         controles.append(menos, qtd, mais, remover);
         linha.append(descricao, controles);
+
         lista.appendChild(linha);
 
         total += item.preco * item.quantidade;
@@ -143,17 +214,15 @@ function renderizarCarrinho() {
 
     totalElemento.textContent = moeda(total);
 
-    if (contador) contador.textContent = quantidadeTotal;
+    if (contador) {
+        contador.textContent = quantidadeTotal;
+    }
 }
 
+// INICIALIZAR
 document.addEventListener("DOMContentLoaded", () => {
+    carregarProdutos();
     renderizarCarrinho();
-
-    document.querySelectorAll("[data-adicionar]").forEach(botao => {
-        botao.addEventListener("click", () => {
-            adicionarCarrinho(botao.dataset.adicionar);
-        });
-    });
 
     const limpar = document.querySelector("#limparCarrinho");
 
