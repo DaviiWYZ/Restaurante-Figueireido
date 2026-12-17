@@ -1,4 +1,3 @@
-
 const API = "http://localhost:3000";
 
 function exibirMensagem(id, texto, erro = false) {
@@ -28,7 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 const resposta = await fetch(`${API}/api/mensagens`, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
                     body: JSON.stringify(dados)
                 });
 
@@ -50,6 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
 
     // CADASTRO
     const formCadastro = document.getElementById("formCadastro");
@@ -75,7 +77,9 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 const resposta = await fetch(`${API}/api/clientes`, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
                     body: JSON.stringify({ nome, email, senha })
                 });
 
@@ -87,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 exibirMensagem(
                     "mensagemCadastro",
-                    `Cadastro realizado! ID: ${resultado.id}`
+                    `Cadastro realizado com sucesso! ID: ${resultado.id}`
                 );
 
                 formCadastro.reset();
@@ -97,6 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
 
     // LOGIN
     const formLogin = document.getElementById("formLogin");
@@ -111,7 +116,9 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 const resposta = await fetch(`${API}/api/login`, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
                     body: JSON.stringify({ email, senha })
                 });
 
@@ -121,9 +128,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     throw new Error(resultado.erro);
                 }
 
+                // SALVAR TOKEN E USUÁRIO
+                localStorage.setItem("token", resultado.token);
+                localStorage.setItem(
+                    "usuario",
+                    JSON.stringify(resultado.usuario)
+                );
+
                 exibirMensagem(
                     "mensagemLogin",
-                    `Bem-vindo, ${resultado.cliente.nome}!`
+                    `Bem-vindo, ${resultado.usuario.nome}!`
                 );
 
                 formLogin.reset();
@@ -134,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+
     // RESERVAS
     const formReserva = document.getElementById("formReserva");
 
@@ -141,10 +156,18 @@ document.addEventListener("DOMContentLoaded", () => {
         formReserva.addEventListener("submit", async (evento) => {
             evento.preventDefault();
 
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                exibirMensagem(
+                    "mensagemReserva",
+                    "Faça login antes de realizar uma reserva.",
+                    true
+                );
+                return;
+            }
+
             const dados = {
-                nome: document.getElementById("nomeReserva").value.trim(),
-                email: document.getElementById("emailReserva").value.trim(),
-                telefone: document.getElementById("telefoneReserva").value.trim(),
                 data_reserva: document.getElementById("dataReserva").value,
                 horario: document.getElementById("horarioReserva").value,
                 quantidade_pessoas: Number(
@@ -155,7 +178,10 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 const resposta = await fetch(`${API}/api/reservas`, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
                     body: JSON.stringify(dados)
                 });
 

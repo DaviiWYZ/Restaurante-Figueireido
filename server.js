@@ -408,6 +408,43 @@ app.post("/api/reservas", autenticarToken, async (req, res) => {
     }
 });
 
+// CONSULTAR RESERVA PELO ID
+app.get("/api/reservas/:id", autenticarToken, async (req, res) => {
+    if (!bancoConfigurado(res)) return;
+
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                erro: "ID inválido."
+            });
+        }
+
+        const [reservas] = await pool.execute(
+            `SELECT *
+             FROM reservas
+             WHERE id = ? AND cliente_id = ?`,
+            [id, req.usuario.cliente_id]
+        );
+
+        if (reservas.length === 0) {
+            return res.status(404).json({
+                erro: "Reserva não encontrada."
+            });
+        }
+
+        res.json(reservas[0]);
+
+    } catch (erro) {
+        console.error("Erro na consulta:", erro.message);
+
+        res.status(500).json({
+            erro: "Não foi possível consultar a reserva."
+        });
+    }
+});
+
 // INICIAR SERVIDOR
 const PORTA = process.env.PORT || 3000;
 

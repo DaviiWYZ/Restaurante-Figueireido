@@ -5,21 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reservas | Restaurante Figueireido</title>
-    <link rel="stylesheet" href="../CSS/Styles.css">
-    <script src="../JS/formularios.js" defer></script>
+
+    <link rel="stylesheet" href="/CSS/Styles.css">
+    <script src="/JS/formularios.js" defer></script>
 </head>
 <body>
 
 <header class="topo">
-    <a href="../index.html" class="logo">Restaurante <span>Figueireido</span></a>
+    <a href="/" class="logo">Restaurante <span>Figueireido</span></a>
+
     <nav class="menu">
-        <a href="../index.html">Início</a>
-        <a href="reservas.html" class="ativo">Reservas</a>
-        <a href="cardapio.html">Cardápio</a>
-        <a href="sobre.html">Sobre</a>
-        <a href="contato.html">Contato</a>
-        <a href="login.html">Login</a>
-        <a href="Cadastro.html">Cadastro</a>
+        <a href="/">Início</a>
+        <a href="/Pages/reservas.html" class="ativo">Reservas</a>
+        <a href="/Pages/cardapio.html">Cardápio</a>
+        <a href="/Pages/sobre.html">Sobre</a>
+        <a href="/Pages/contato.html">Contato</a>
+        <a href="/Pages/login.html">Login</a>
+        <a href="/Pages/Cadastro.html">Cadastro</a>
     </nav>
 </header>
 
@@ -27,6 +29,7 @@
     <h1 class="titulo-pagina">Faça sua reserva</h1>
 
     <form class="formulario" id="formReserva">
+
         <label for="nomeReserva">Nome completo</label>
         <input type="text" id="nomeReserva" required>
 
@@ -46,12 +49,15 @@
         <input type="number" id="quantidadePessoas" min="1" max="20" required>
 
         <button type="submit">Confirmar reserva</button>
+
         <p id="mensagemReserva" aria-live="polite"></p>
+
     </form>
 </main>
 
 <footer class="rodape">
     <p>© 2026 Restaurante Figueireido. Todos os direitos reservados.</p>
 </footer>
+
 </body>
 </html>
